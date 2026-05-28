@@ -1,0 +1,23 @@
+[package]
+name = "kirana_db"
+version = "0.1.0"
+edition = "2024"
+default-run = "kirana_db"
+
+[dependencies]
+anyhow = "1.0.102"
+arrow = "58.3.0"
+clap = { version = "4", features = ["derive"] }
+csv = "1.4.0"
+parquet = "58.3.0"
+rustyline = "14"
+sqlparser = "0.62.0"
+thiserror = "2.0.18"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+[[bench]]
+name = "tpch_bench"
+harness = false
